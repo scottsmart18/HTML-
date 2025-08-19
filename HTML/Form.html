@@ -10,13 +10,14 @@
 <p>表单标签用于收集用户输入的数据。</p>
 <form action="/submit" method="post">
     <label for="name">姓名:</label>
-    <input type="text" id="name" name="name" required><br/><br/>
+    <input type="text" id="name" name="name" required value="牛力" readonly><br/><br/>
     <label for="email">电子邮件:</label>
     <input type="email" id="email" name="email" required><br/><br/>
     <label for="password">密码:</label>
     <input type="password" id="password" name="password" required><br/><br/>
     <label for="submit">提交:</label>
     <input type="submit" id="submit" value="提交"><br/><br/>
+    <input type="reset" value="重置表单"/>
     <label>
         <input type="checkbox" name="subscribe" value="yes"> 订阅新闻邮件
     </label><br/><br/>
@@ -24,7 +25,7 @@
         <input type="radio" name="radio" value="option1" checked> 选项1
     </label>
     <label>
-        <input type="radio" name="radio" value="option2"> 选项2
+        <input type="radio" name="radio" value="option2" disabled> 选项2
     </label><br/><br/>
     <label for="comments">评论:</label><br/>
     <textarea id="comments" name="comments" rows="4" cols="50" placeholder="在此输入您的评论..."></textarea><br/><br/>
@@ -33,7 +34,7 @@
     <label for="select">选择一个选项:</label>
     <select id="select" name="select">
         <option value="option1">选项1</option>
-        <option value="option2">选项2</option>
+        <option value="option2" selected>选项2</option>
         <option value="option3">选项3</option>
     </select><br/><br/>
     <label for="date">选择日期:</label>
@@ -54,8 +55,9 @@
     <input type="url" id="url" name="url" placeholder="https://example.com"><br/><br/>
     <label for="hidden">隐藏字段:</label>
     <input type="hidden" id="hidden" name="hidden" value="hidden_value><><br/><br/>
+    <label for="diy">正则表达式:</label>
+    <input type="text" id="diy" name="diyemail" pattern = "^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$ "><br/><br/>
 
-    <input type="reset" value="重置表单">
 </form>
 <p>表单标签用于创建交互式表单，允许用户输入数据并提交。表单可以包含文本输入框、密码输入框、复选框、单选按钮
 
