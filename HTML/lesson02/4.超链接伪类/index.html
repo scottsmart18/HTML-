@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        img {
+            border: 2px solid #000;
+            border-radius: 10px;
+        }
+        /*默认的颜色*/
+        a {
+            text-decoration: none;
+            color: #000000;
+        }
+        /*鼠标悬浮的颜色
+        a:hover {
+            color: #ff0000;
+            font-size: 50px;
+        }*/
+        /*鼠标按住的颜色
+        a:active{
+            color: #00ff00;
+        }*/
+        a:visited {
+            color: #0000ff;
+        }
+        /*text-shadow: 水平偏移 垂直偏移 偏移半径 阴影颜色*/
+       #price {
+           text-shadow: 10px -10px 2px #0e89e4;
+       }
+</style>
+</head>
+<body>
+<a href="https://www.baidu.com" target="_blank">
+    <img src="images/book.jpg" width="200" height="250">
+</a>
+<p>
+    <a href="https://www.baidu.com" target="_blank">码出高效</a>
+</p>
+<p>
+    <a href="https://www.baidu.com" target="_blank" >作者：孤尽老师</a>
+</p>
+<p id="price">
+$99.00
+</p>
+</body>
+</html>

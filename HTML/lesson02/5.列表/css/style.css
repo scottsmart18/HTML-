@@ -1,0 +1,41 @@
+#nav{
+    width: 300px;
+    background: grey;
+}
+.title{
+    text-align: center;
+    text-indent: 1em;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 35px;
+    /*颜色 图像 位置 平铺方式*/
+    background: red url("../images/down.png") 250px 10px no-repeat;
+}
+/*ul li */
+/* 设置ul的样式
+list-style: none; 去掉前面的点
+            circle 空心圆圈
+            decimal 数字
+            square 实心方块
+*/
+ul li{
+    height: 30px;
+    list-style: none;
+    text-indent: 1em;
+    background-image: url("../images/body.png");
+    background-repeat: no-repeat;
+    background-position: 210px 2px;
+}
+ul{
+    background: grey;
+}
+a{
+    color: black;
+    text-decoration: none; /* 去掉下划线 */
+    font-size: 14px;
+}
+/* 设置a:hover的样式 */
+a:hover{
+    color: orange;
+    text-decoration: underline; /* 鼠标悬停时添加下划线 */
+}
