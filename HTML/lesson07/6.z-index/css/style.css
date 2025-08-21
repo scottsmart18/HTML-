@@ -1,0 +1,33 @@
+#content{
+    width: 650px;
+    margin: 0px;
+    padding: 0px;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 25px;
+    border: 1px solid #000;
+}
+ul,li{
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+}
+/*父级元素相对定位*/
+#content ul{
+    position: relative;
+}
+.tipText,.tipBg{
+    position: absolute;
+    top: 350px;
+    width: 650px;
+    height: 25px;
+}
+.tipText{
+    color: white;
+    /*z-index: 999;*/
+}
+.tipBg{
+    background: black;
+    opacity: 0.5;/*背景透明度*/
+    /* filter: alpha(opacity=50); IE8以前的版本支持*/
+}
