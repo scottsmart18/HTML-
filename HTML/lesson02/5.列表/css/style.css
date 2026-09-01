@@ -1,6 +1,6 @@
 #nav{
     width: 300px;
-    background: grey;
+    background: #e6e3e3;
 }
 .title{
     text-align: center;
@@ -27,7 +27,7 @@ ul li{
     background-position: 210px 2px;
 }
 ul{
-    background: grey;
+    background: #f4f0f0;
 }
 a{
     color: black;

@@ -30,6 +30,12 @@ div{
     float: right;
     /*clear: both;*/
 }
+span{
+    display: inline-block;
+    width: 100px;
+    height: 100px;
+    background-color: pink;
+}
 /*
 clear: right 右侧不允许有浮动元素
 clear: left  左侧不允许有浮动元素

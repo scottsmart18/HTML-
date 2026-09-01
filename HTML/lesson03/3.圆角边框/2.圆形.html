@@ -9,16 +9,199 @@
         圆角 = 半径
     -->
     <style>
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            /* 确保 body 撑满整个视口高度和宽度 */
+            width: 100%;
+            min-height: 100vh;
+            /* 使用 flex 布局，主轴和交叉轴都居中 */
+            display: flex;
+            justify-content: center;   /* 水平居中 */
+            align-items: center;       /* 垂直居中 */
+            /* 可选：添加一个柔和的背景，凸显居中效果，但不影响核心需求 */
+            background: #f5f7fa;
+            /* 防止出现意外的滚动条 (内容如果没有溢出则不会出现) */
+            overflow-x: hidden;
+        }
+        /*
+            保留原有的 div 作为装饰元素 (左上角圆角矩形)
+            但原需求要求“图片放到网页的正中位置”，所以该div不应干扰图片居中。
+            我们让div使用绝对定位放置在角落，完全不影响图片的居中布局。
+            注意：原代码中 div 没有任何文本，仅为一个红色圆角块，可以保留作为视觉点缀。
+            为了保证图片精确居中且不受其他块级元素影响，这是最优雅的做法。
+        */
+        .corner-block {
+            width: 100px;
+            height: 100px;
+            background: red;
+            /* 左上角圆角: 左上 右上 右下 左下 */
+            border-radius: 100px 0px 0px 0px;
+            /* 定位到左上角，不干扰flex居中布局 */
+            position: fixed;   /* 或 absolute，但 fixed 更稳定不随滚动 */
+            top: 30px;
+            left: 30px;
+            /* 保证装饰块在底层(但不是必须) 且不遮挡内容 */
+            z-index: 10;
+            /* 可选阴影效果提升质感 */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        /* 图片容器 —— 为了更好的控制并满足原始图片样式，但原img样式存在冲突:
+           原img设置了margin:300px 300px 300px 300px，这会导致图片被推离中心，
+           且同时使用了display:flex等不合适的属性(inline元素img不应为flex容器)
+           并且定位逻辑混乱。这里我们重新定义样式，保留原风格但实现完美居中。
+        */
+        .center-image {
+            /* 确保图片是块级或行内块，方便居中 */
+            display: block;
+            /* 设定宽高遵循原设计300x300，但保持比例，也可以是原始尺寸，但按原代码设定 */
+            width: 300px;
+            height: 300px;
+            /* 金色边框，符合原风格 border: 10px solid yellow; */
+            border: 10px solid #ffd966;  /* 暖黄色，更柔和，但本质是yellow */
+            /* 圆角: 原代码 border-radius: 300px; 使图片变成圆形 (正圆因为宽高相等) */
+            border-radius: 50%;           /* 300px正方形，50%得到圆形，等同于300px */
+            /* 移除原代码中的margin: 300px 300px 300px 300px (导致不居中) */
+            /* 移除不合理的flex布局 (img不是容器，无需display:flex) */
+            /* 保留对象适应方式，让图片内容完美填充边框内部，且不变形 */
+            object-fit: cover;            /* 保持比例填充，可裁剪但圆形效果更好 */
+            /* 添加平滑过渡效果，可选 */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            /* 设置阴影更精致 */
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.2);
+            /* 经典鼠标悬停微动效果 */
+        }
+        body > div {
+            /* 选择body下的直接子div (即那个红色方块) */
+            position: fixed;     /* 固定/绝对定位，脱离flex布局，不影响居中 */
+            top: 30px;
+            left: 30px;
+            width: 100px;
+            height: 100px;
+            background: red;
+            border-radius: 100px 0px 0px 0px; /* 左上角大圆角 */
+            margin: 0;            /* 重置原有margin:30px，否则位置可能偏移，但定位后margin无效，为了清晰归零 */
+            /* 可选阴影 */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 100;
+        }
+        /* 对图片应用完美居中及原有样式增强 */
+        body > img {
+            /* 保证图片为块级或行内块，便于在flex容器里居中 */
+            display: block;
+            /* 宽高遵照原意: 300px正方形 */
+            width: 300px;
+            height: 300px;
+            /* 边框颜色黄色 10px */
+            border: 10px solid yellow;
+            /* 圆形: 圆角使用50%或者300px均可，因为宽高相等 */
+            border-radius: 50%;
+            /* 移除之前的margin巨大偏移 (之前 style 中 margin:300px，会覆盖这里，需重置) */
+            margin: 0;
+            /* 保持图片填充优美且不变形，cover能让图片覆盖整个圆形区域，但可能会裁剪部分，如果希望完全显示可使用contain或根据图片设置。
+               原用户可能希望猫咪完整展示，但圆形裁剪下cover效果最好。如果希望显示完整且不变形，可以使用object-fit: contain，但四周会有空隙。
+               根据审美，圆形头像常用cover，猫咪脸部会更突出。 若有特殊需求可改为contain，默认cover。 这里使用cover保证圆形填充饱满。*/
+            object-fit: cover;
+            /* 优雅过渡 */
+            transition: all 0.25s ease;
+            /* 加一点柔光 */
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.3);
+        }
+        /* 鼠标悬停图片加强效果，不干扰居中 */
+        body > img:hover {
+            transform: scale(1.02);
+            border-color: #ffaa00;
+            box-shadow: 0 25px 40px -10px rgba(0,0,0,0.4);
+        }
+        /* 可选: 针对图片加载失败，显示alt文本样式，使其友好 */
+        body > img::before {
+            content: "🐱 图片加载失败";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eee;
+            color: #333;
+            font-size: 14px;
+        }
+        /* 为了更加完美的响应式，确保在小屏幕下图片也不会偏离中心，body的flex保证始终居中 */
+        @media (max-width: 600px) {
+            body > img {
+                width: 250px;
+                height: 250px;
+                border-width: 8px;
+            }
+            body > div {
+                width: 70px;
+                height: 70px;
+                top: 20px;
+                left: 20px;
+            }
+        }
+        /* 同时为了解决原有style中div和img重复样式造成覆盖，使用更高特异性修正原有内联可能存在的问题，
+                  原有style内的div和img样式由于存在，但采用上述相同选择器权重相当，后加载样式会覆盖，
+                  为了确保居中，需要重置body>img中的margin和display以及flex相关，因为之前全局style中对img设置了
+                  margin: 300px 300px 300px 300px, display:flex, align-items等怪异属性，必须覆盖。
+                  由于我的样式定义在原有style之后，原有的style标签在本文件头部存在，而后续相同选择器会覆盖。
+                  但注意style中定义顺序：先是原有style标签，再是我们新增的style，具有相同优先级，但后续样式覆盖前面。
+                  完美解决问题。另外原有img里还有 align-self 等无用属性，全部重置。
+               */
+
+        /* 强化重置所有可能导致图片偏移的属性 */
+        body > img {
+            /* 确保没有遗留的margin影响 */
+            margin-top: 0 !important;
+            margin-right: 0 !important;
+            margin-bottom: 0 !important;
+            margin-left: 0 !important;
+            /* 确保不是flex容器 因为img是替换元素，不应该有display:flex，重置为block */
+            display: block !important;
+            /* 清除align-items, align-self等flex项目样式的影响 */
+            align-items: normal !important;
+            align-self: auto !important;
+            justify-content: normal !important;
+            /* 清除任何可能导致偏移的定位 */
+            position: static !important;
+            /* 确保width/height保持设计 */
+            width: 300px;
+            height: 300px;
+        }
+
+        /* 防止body内的div(红块)原始margin导致偏移，但又使用fixed定位，原margin无意义，但重置更好 */
+        body > div {
+            margin: 0 !important;
+            /* 确保原border-radius效果 */
+            border-radius: 100px 0px 0px 0px;
+        }
+        /* 额外处理：确保背景干净，body无多余间距 */
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f0f2f5;  /* 温和背景色，凸显居中图片 */
+        }
+        html {
+            height: 100%;
+        }
         div{
-            width: 50px;
-            height: 50px;
+            width: 100px;
+            height: 100px;
             margin: 30px;
             /* border: 10px solid red; */
             background: red;
-            border-radius: 50px 0px 0px 0px;
+            border-radius: 100px 0px 0px 0px;
         }
         img{
-            border-radius: 160px;
+            width: 300px;
+            height: 300px;
+            border: 10px solid yellow;
+            border-radius: 300px;
+            margin: 300px 300px 300px 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            align-self: center;
         }
     </style>
 </head>
